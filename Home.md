@@ -18,7 +18,9 @@ dispositivo), ***utilizamos o módulo de bluetooth para enviar para o dispositiv
 
 ### Funcionamento
 Através do aplicativo Serial Bluetooth Terminal envia-se o horário que o dispositivo deve despertar, via Bluetooth. Ao fazê-lo, um sinal será enviado para o Módulo Bluetooth do projeto, indicando o horário selecionado. Este horário será salvo na EEPROM do Arduino e, quando o horário selecionado for igual ao horário atual, indicado pelo Módulo RTC, o Módulo Buzzer  começará a emitir sons de alarme.
+
 Para desligar o alerta do despertador, o usuário deverá responder à três contas corretamente, que será exibida no Display LCD. A conta é gerada randomicamente, utilizando o tempo real como semente. Pode ser uma soma ou multiplicação, com operandos que variam de 1 à 99. O usuário deve digitar o resultado das contas no Teclado Matricial e apertar nas teclas '*', '#', 'A', 'B', 'C' para confirmar o resultado.
+
 As mensagens para comunicação do dispositivo com o usuário serão exibidas no Display LCD, como a conta, o resultado, mensagem de erro e mensagem de acerto.
 
 ### Materiais e Métodos
@@ -34,7 +36,5 @@ Para projetar o circuito serão utilizados os seguintes materiais:
 - Vários Jumpers
 
 O código do programa será feito em C++ utilizando o Arduino IDE.
-
-Para o desenvolvimento do aplicativo serão utilizadas as tecnologias Node.JS e React Native.
 
 
