@@ -1,9 +1,9 @@
 # Projeto Despertador
 
-### Objetivo
+## Objetivo
 O foco desse projeto foi desenvolver um despertador utilizando a plataforma Arduino, que trabalha em conjunto com um aplicativo Android [Serial Bluetooth Terminal](https://play.google.com/store/apps/details?id=de.kai_morich.serial_bluetooth_terminal&hl=en), que envia os dados do celular para a porta serial do despertador.
 
-### Requisitos do sistema
+## Requisitos do sistema
 Para a realização deste projeto, foram necessários cumprir os seguintes pré-requisitos:
 1. O projeto deve usar um display (7 segmentos, LCD texto, LCD gráfico), ***o qual é utilizado para mostrar mostrar a conta para que o despertador pare de tocar***;
 2. O projeto deve controlar pelo menos um LED, ***utilizado para mostrar se já existe algum valor armazendo na memória EEPROM (algum horário para despertar)*** ;
@@ -16,14 +16,14 @@ Card), ***é armazedo na EEPROM o horário que o despertador deve ser ligado***;
 7. O projeto deve permitir entradas via porta serial (computador controlando o
 dispositivo), ***utilizamos o módulo de bluetooth para enviar para o dispositivo o horário a ser gravado na EEPROM e consequentemente, será o horário para despertar***.
 
-### Funcionamento
-Através do aplicativo Serial Bluetooth Terminal envia-se o horário que o dispositivo deve despertar, via Bluetooth. Ao fazê-lo, um sinal será enviado para o Módulo Bluetooth do projeto, indicando o horário selecionado. Este horário será salvo na EEPROM do Arduino e, quando o horário selecionado for igual ao horário atual, indicado pelo Módulo RTC, o Módulo Buzzer  começará a emitir sons de alarme.
-
-Para desligar o alerta do despertador, o usuário deverá responder à três contas corretamente, que será exibida no Display LCD. A conta é gerada randomicamente, utilizando o tempo real como semente. Pode ser uma soma ou multiplicação, com operandos que variam de 1 à 99. O usuário deve digitar o resultado das contas no Teclado Matricial e apertar nas teclas '*', '#', 'A', 'B', 'C' para confirmar o resultado.
+## Funcionamento
+Através do aplicativo Serial Bluetooth Terminal, envia-se o horário que o dispositivo deve despertar, via Bluetooth. Ao fazê-lo, um sinal será enviado para o Módulo Bluetooth do projeto, indicando o horário selecionado. Este horário será salvo na EEPROM do Arduino e, quando o horário selecionado for igual ao horário atual, indicado pelo Módulo RTC, o Módulo Buzzer  começará a emitir sons de alarme.
 
 As mensagens para comunicação do dispositivo com o usuário serão exibidas no Display LCD, como a conta, o resultado, mensagem de erro e mensagem de acerto.
 
-### Materiais e Métodos
+Para desligar o alerta do despertador, o usuário deverá responder à três contas corretamente, que será exibida no Display LCD. A conta é gerada randomicamente, utilizando o tempo real como semente. Pode ser uma soma ou multiplicação, com operandos que variam de 1 à 99. O usuário deve digitar o resultado das contas no Teclado Matricial e apertar, ou a tecla '*', ou '#', ou 'A', ou 'B' ou 'C', para confirmar o resultado.
+
+## Materiais e Métodos
 Para projetar o circuito serão utilizados os seguintes materiais:
 - 1 Arduino Mega 2560
 - 1 LCD 16x2
@@ -35,6 +35,8 @@ Para projetar o circuito serão utilizados os seguintes materiais:
 - 3 Resistores
 - Vários Jumpers
 
-O código do programa será feito em C++ utilizando o Arduino IDE.
+O código do programa foi feito em C++, utilizando o Arduino IDE.
 
+## Desenvolvimento
 
+Nesta seção serão apresentados os métodos desenvolvidos para cada atividade do sistema.
