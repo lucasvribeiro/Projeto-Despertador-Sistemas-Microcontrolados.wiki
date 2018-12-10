@@ -40,3 +40,5 @@ O código do programa foi feito em C++, utilizando o Arduino IDE.
 ## Desenvolvimento
 
 Nesta seção serão apresentados os métodos desenvolvidos para cada atividade do sistema.
+
+    #include <stdio.h>
