@@ -49,34 +49,27 @@ No resultado final, os módulos estão intercalados, mas, para o melhor entendim
 ### Módulo EEPROM
 ### Módulo LCD
 
-O módulo LCD é o responsável por exibir as informações ao usuário, como mensagens, as contas e o resultado digitado pelo mesmo. Ele é composto por 2 linhas e 16 colunas.
+O módulo LCD é o responsável por exibir as informações ao usuário, como mensagens, as contas e o resultado digitado pelo mesmo. Ele é composto por 2 linhas e 16 colunas. Os pinos utilizados para o componente LCD são 12, 11, 28, 29, 30 e o 31.
 
-Os pinos utilizados neste módulo são 12, 11, 28, 29, 30 e o 31.
+Para manipularmos esse componente, utilizamos a variável lcd. Sua instanciação é feita através do construtor lcd(), devendo ser passado por parâmetro os pinos a serem utilizados pelo mesmo, como pode ser visto abaixo. Para tanto, faz-se necessário a importação da biblioteca LiquidCrystal.h.
 
-    //Carrega a biblioteca LiquidCrystal
-    #include <LiquidCrystal.h>
- 
-    //Define os pinos que serão utilizados para ligação ao display
+    // Define os pinos que serão utilizados para ligação ao display
     LiquidCrystal lcd(12, 11, 28, 29, 30, 31);
- 
-    void setup()
-    {
-        //Define o número de colunas e linhas do LCD
-        lcd.begin(16, 2);
-    }
- 
-    void loop()
-    {
-        //Limpa a tela
+
+Sua inicialização é feita no setup, atravéz da função begin(), que recebe o número de colunas e linhas.
+
+    // Define o número de colunas e linhas do LCD
+    lcd.begin(16, 2);
+
+Outras funções da biblioteca LiquidCrystal que foram utilizadas para a implementação do Despertador-Calculadora foram: clear(), que limpa a tela LCD; setCursor(), que recebe a coluna e a linha onde o cursor deve ser posicionado para a escrita; e a função print(), que recebe uma string e imprime a mesma na tela LCD.
+
+        // Limpa a tela
         lcd.clear();
-        //Posiciona o cursor na coluna 3, linha 0;
+        // Posiciona o cursor na coluna 3, linha 0;
         lcd.setCursor(3, 0);
-        //Envia o texto entre aspas para o LCD
-        lcd.print("FRANK  LEGAL");
-        lcd.setCursor(1, 1);
-        lcd.print("==============");
-        delay(5000);
-    }
+        // Envia o texto entre aspas para o LCD
+        lcd.print("FRANK É LEGAL");
+
 
 ### Módulo RTC
 
