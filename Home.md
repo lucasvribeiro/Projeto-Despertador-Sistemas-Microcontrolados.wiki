@@ -1,4 +1,4 @@
-# Projeto Despertador
+# Projeto Despertador-Calculadora
 
 ## Objetivo
 O foco desse projeto foi desenvolver um despertador utilizando a plataforma Arduino, que trabalha em conjunto com um aplicativo Android [Serial Bluetooth Terminal](https://play.google.com/store/apps/details?id=de.kai_morich.serial_bluetooth_terminal&hl=en), que envia os dados do celular para a porta serial do despertador.
@@ -41,6 +41,13 @@ O código do programa foi feito em C++, utilizando o Arduino IDE.
 
 Nesta seção serão apresentados os métodos desenvolvidos para cada atividade do sistema.
 
-No resultado final, os módulos estão intercalados, mas, para o melhor entendimento de cada funcionalidade dos módulos, aqui eles serão explicados separadamente.
+No resultado final, os módulos estão intercalados, mas, para o melhor entendimento de cada funcionalidade dos módulos, aqui eles serão explicados separadamente. O sistema Despertador-Calculadora é composto pelos seguintes módulos: Bluetooth, Botões, Buzzer, EEPROM, LCD e RTC.
+
+### Módulo Bluetooth
+### Módulo Botões
+### Módulo Buzzer
+### Módulo EEPROM
+### Módulo LDC
+### Módulo RTC
 
     #include <stdio.h>
