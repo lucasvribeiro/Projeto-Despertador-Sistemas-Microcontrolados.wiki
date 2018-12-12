@@ -47,8 +47,12 @@ No resultado final, os módulos estão intercalados, mas, para o melhor entendim
 ### Módulo Botões
 ### Módulo Buzzer
 ### Módulo EEPROM
-### Módulo LDC
-abacate
+### Módulo LCD
+
+O módulo LCD é o responsável por exibir as informações ao usuário, como mensagens, as contas e o resultado digitado pelo mesmo. Ele é composto por 2 linhas e 16 colunas.
+
+Os pinos utilizados neste módulo são 12, 11, 28, 29, 30 e o 31.
+
     //Carrega a biblioteca LiquidCrystal
     #include <LiquidCrystal.h>
  
