@@ -48,7 +48,7 @@ No resultado final, os módulos estão intercalados, mas, para o melhor entendim
 ### Módulo Buzzer
 ### Módulo EEPROM
 ### Módulo LDC
-
+abacate
     //Carrega a biblioteca LiquidCrystal
     #include <LiquidCrystal.h>
  
@@ -75,5 +75,5 @@ No resultado final, os módulos estão intercalados, mas, para o melhor entendim
     }
 
 ### Módulo RTC
-hgvhgvgh
+
     #include <stdio.h>
