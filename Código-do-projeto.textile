@@ -1,3 +1,4 @@
+<pre><code>
 #include <LiquidCrystal.h>
 #include <EEPROM.h>
 #include <Keypad.h>
@@ -167,3 +168,4 @@ void loop () {
     intervalo = millis();
   }
 }
+</code></pre>
