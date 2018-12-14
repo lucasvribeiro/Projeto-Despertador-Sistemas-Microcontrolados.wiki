@@ -117,3 +117,13 @@ Essas configurações são padrão e habilitam o RTC para funcionar corretamente
     horaAtual.remove(5, 3);`
 
 onde, _horaAtual_ é uma _string_ que guarda a hora atual com formatação completa (HH:mm:ss), como não utilizamos os segundos no código, fazemos uso da segunda função mostrada acima que retira 3 letras a partir da 5ª posição da _string_. Resultando em uma variável que guarda a hora (HH:mm) possibilitando a comparação com as horas guardadas na EEPROM.
+
+## Despertador
+Por fim, para a construção do código do projeto foram utilizadas as seguintes funções:
+- **_void setup ()_**: Função responsável por setar todas os componentes adequadamente;
+- **_void loop ()_**: Função principal que pega hora para despertar da memória e ao mesmo tempo verifica se algum dispositivo foi conectado e, consequentemente, enviou algum novo horário para ser gravado na EEPROM. Após gerenciar as horas para despertar, o programa pega a hora atual pelo RTC e compara os dois, se forem iguais chama a função `despertar ()`;
+- **_void despertar ()_**: Função responsável por ligar o buzzer, gerar contas aleatórias, exibir no LCD, receber os dados da Matriz de LED, verificar se está correto ou não e tomar as devidas consequências para a ação;
+- **_void geraConta ()_**: Função que gera uma conta aleatória de adição ou multiplicação utilizando a função: `random(INICIO, FIM)`. PS: Vale lembrar que a aleatoriedade é dada por uma configuração de _seed_ na função `setup()` que coloca um valor de ruído da porta analógica A0 pela função `randomSeed(analogRead(0))`;
+- **_void limpa_eeprom ()_**: Função responsável por limpar os dados da memória EEPROM, para isso, basta escrever em cada posição da memória o caracter 0;
+- **_void recebe_horas ()_**: Função que passa pelas 5 primeiras posições da EEPROM (onde deverá estar a hora para despertar) e guardar em uma variável;
+- **_void bluetooth_eeprom ()_**: Função que recebe dados pela porta serial bluetooth e guarda na memória EEPROM.
