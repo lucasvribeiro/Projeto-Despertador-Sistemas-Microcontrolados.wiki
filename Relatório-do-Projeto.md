@@ -44,7 +44,9 @@ Nesta seção serão apresentados os métodos desenvolvidos para cada atividade 
 No resultado final, os módulos estão intercalados, mas, para o melhor entendimento de cada funcionalidade dos módulos, aqui eles serão explicados separadamente. O sistema Despertador-Calculadora é composto pelos seguintes módulos: Bluetooth, Botões, Buzzer, EEPROM, LCD e RTC.
 
 ### Módulo Bluetooth
+O módulo Bluetooth é o responsável por estabelecer conexão com algum celular que após se conectar com o despertador, poderá enviar um novo horário para despertar. Para utilizar este módulo, sabendo que utiliza uma via serial para comunicação, basta adicionar o comando `Serial.begin(9600);`, colocar o pino de Transmissor em um divisor de tensão para que receba 3.3V e colocar o Receptor na porta X.
 
+A liberação de sinal (Visibilidade para aparelhos) e conexão com algum dispositivo são tratados pelo próprio componente, que por sinal é o modelo HC-06. Contudo, é necessário verificar se algum dispositivo conectado enviou algum dado para o componente, utilizamos o comando: `Serial.available() != 0` dentro de um _if_ para fazer essa verificação, caso algum dado seja enviado chamamos a função `bluetooth_eeprom()` que salvará na EEPROM a nova hora para despertar.
 
 ### Módulo Botões
 
@@ -62,10 +64,17 @@ Para capturar os botões pressionados pelo usuário basta utilizar a função `g
     char apertatecla = teclado.getKey();
 
 ### Módulo Buzzer
+O módulo Buzzer é extremamente fácil de manipular, foi utilizada a porta 32 e é ativado quando for a hora de despertar e desativado quando o usuário conseguir resolver as contas. Para ativar o buzzer e torná-lo viável como um componente de saída, setamos através do comando: `pinMode(porta_buzzer, OUTPUT);` como saída.
 
+Para ligar o buzzer é utilizada a função `tone(porta_buzzer, frequencia)`, e para desligar é utilizado a função `noTone(porta_buzzer)` que seta o buzzer com a frequência 0MHz.
 
 ### Módulo EEPROM
+O módulo EEPROM nada mais é do que, a memória não-volátil do próprio Arduíno, para acessá-lo utilizamos a biblioteca `EEPROM.h` e o módulo é utilizado de duas formas diferentes:
+- A primeira utilização é com a escrita de dados, quando um valor é enviado por bluetooth é necessário armazená-lo na EEPROM e organizar uma forma de ser possível ler o dado depois, por isso, utilizamos sempre os espaços 0:4 da memória, tamanho necessário para guardar a hora para despertar (HH:mm [tamanho 5]). Para que seja possível escrever utilizamos a função `bluetooth_eeprom()` que, assim como visto anteriormente irá, através da função `EEPROM.write(POSIÇÃO_EEPROM, VALOR);` guardar a nova hora para despertar.
 
+- A segunda utilização é a leitura e exibição do horário guardado na memória, utilizamos a função `recebe_horas()` que faz uso da função local `EEPROM.read(POSIÇÃO_EEPROM)` e retorna o valor guardado na EEPROM em uma determinada posição. No nosso caso, lemos os 5 primeiros caracteres e armazenamos em uma _string_ local no código, se a _string_ retornar vazia (string == "") desligamos um LED acoplado no projeto pra demonstrar que não nenhum horário guardado para despertar. Caso contrário deixamos o LED ligado informando que em algum momento o despertador irá tocar.
+
+Apesar de não aplicarmos no código atualmente (13/12/2018) existe uma função `limpa_eeprom()` que simplesmente limpa a hora guardada na EEMPROM. Contudo, poderá ser utilizada com a evolução do projeto.  
 
 ### Módulo LCD
 
@@ -93,4 +102,3 @@ Outras funções da biblioteca `LiquidCrystal` que foram utilizadas para a imple
 
 ### Módulo RTC
 
-    #include <stdio.h>
