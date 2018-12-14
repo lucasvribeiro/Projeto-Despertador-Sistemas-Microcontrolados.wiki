@@ -101,4 +101,19 @@ Outras funções da biblioteca `LiquidCrystal` que foram utilizadas para a imple
 
 
 ### Módulo RTC
+Por último mas não menos importante, o módulo RTC(_Real Time Clock_) é responsável por capturar o tempo atual. No projeto, integramos essa funcionalidade para comparar com a hora guardada para que, quando os dois sejam iguais o despertador comesse a tocar.
 
+A biblioteca utilizada para o RTC foi `DS1307.h` e foram colocadas nas portas A4 e A5, ambas analógicas, utilizamos a função `DS1307 rtc(A4, A5)` para setar as portas e inicializar a variável _rtc_ que será usada durante o resto do código.
+
+Abaixo temos a configuração para o rct:
+
+    rtc.halt(false);
+    rtc.setSQWRate(SQW_RATE_1); 
+    rtc.enableSQW(true);
+
+Essas configurações são padrão e habilitam o RTC para funcionar corretamente. Pegar a hora atual pelo rtc é utilizado a partir da função: 
+   
+    horaAtual = rtc.getTimeStr();
+    horaAtual.remove(5, 3);`
+
+onde, _horaAtual_ é uma _string_ que guarda a hora atual com formatação completa (HH:mm:ss), como não utilizamos os segundos no código, fazemos uso da segunda função mostrada acima que retira 3 letras a partir da 5ª posição da _string_. Resultando em uma variável que guarda a hora (HH:mm) possibilitando a comparação com as horas guardadas na EEPROM.
