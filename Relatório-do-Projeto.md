@@ -44,7 +44,8 @@ Nesta seção serão apresentados os métodos desenvolvidos para cada atividade 
 No resultado final, os módulos estão intercalados, mas, para o melhor entendimento de cada funcionalidade dos módulos, aqui eles serão explicados separadamente. O sistema Despertador-Calculadora é composto pelos seguintes módulos: Bluetooth, Botões, Buzzer, EEPROM, LCD e RTC.
 
 ### Módulo Bluetooth
-O módulo Bluetooth é o responsável por estabelecer conexão com algum celular que após se conectar com o despertador, poderá enviar um novo horário para despertar. Para utilizar este módulo, sabendo que utiliza uma via serial para comunicação, basta adicionar o comando `Serial.begin(9600);`, colocar o pino de Transmissor em um divisor de tensão para que receba 3.3V e colocar o Receptor na porta X.
+
+O módulo Bluetooth é o responsável por estabelecer conexão com algum celular que após se conectar com o despertador, poderá enviar um novo horário para despertar. Para utilizar este módulo, sabendo que utiliza uma via serial para comunicação, basta adicionar o comando `Serial.begin(9600);`, colocar o pino de Transmissor em um divisor de tensão para que receba 3.3V e ligá-lo na porta TX1<-1 e colocar o Receptor na porta RX0<-0.
 
 A liberação de sinal (Visibilidade para aparelhos) e conexão com algum dispositivo são tratados pelo próprio componente, que por sinal é o modelo HC-06. Contudo, é necessário verificar se algum dispositivo conectado enviou algum dado para o componente, utilizamos o comando: `Serial.available() != 0` dentro de um _if_ para fazer essa verificação, caso algum dado seja enviado chamamos a função `bluetooth_eeprom()` que salvará na EEPROM a nova hora para despertar.
 
