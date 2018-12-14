@@ -44,13 +44,17 @@ Nesta seção serão apresentados os métodos desenvolvidos para cada atividade 
 No resultado final, os módulos estão intercalados, mas, para o melhor entendimento de cada funcionalidade dos módulos, aqui eles serão explicados separadamente. O sistema Despertador-Calculadora é composto pelos seguintes módulos: Bluetooth, Botões, Buzzer, EEPROM, LCD e RTC.
 
 ### Módulo Bluetooth
+
 ![Circuito Módulo Bluetooth](https://github.com/lucasvribeiro/Projeto-Despertador-Sistemas-Microcontrolados/blob/master/Circuitos/Bluetooth.jpg)
+
 O módulo Bluetooth é o responsável por estabelecer conexão com algum celular que após se conectar com o despertador, poderá enviar um novo horário para despertar. Para utilizar este módulo, sabendo que utiliza uma via serial para comunicação, basta adicionar o comando `Serial.begin(9600);`, colocar o pino de Transmissor em um divisor de tensão para que receba 3.3V e ligá-lo na porta TX1<-1 e colocar o Receptor na porta RX0<-0.
 
 A liberação de sinal (Visibilidade para aparelhos) e conexão com algum dispositivo são tratados pelo próprio componente, que por sinal é o modelo HC-06. Contudo, é necessário verificar se algum dispositivo conectado enviou algum dado para o componente, utilizamos o comando: `Serial.available() != 0` dentro de um _if_ para fazer essa verificação, caso algum dado seja enviado chamamos a função `bluetooth_eeprom()` que salvará na EEPROM a nova hora para despertar.
 
 ### Módulo Botões
+
 ![Circuito Módulo Botões](https://github.com/lucasvribeiro/Projeto-Despertador-Sistemas-Microcontrolados/blob/master/Circuitos/Botoes.jpg)
+
 O módulo Botões é quem captura a resposta do usuário para as contas apresentadas pelo despertador. Ele gerencia uma matriz de botões, a qual é ligada ao microcontrolador por _jumpers_, através das portas 2, 3, 4, 5, 6, 7, 8 e 9. Para fazer esse gerenciamento, utilizamos a biblioteca `Keypad.h`.
 
 A função `makeKeymap()` faz o mapeamento dos botões do teclado para uma matriz de caracteres, passada por parâmetro. Dessa forma, basta criar uma matriz de caracteres, aqui chamada de `matrizteclado`, e passá-la para a função `makeKeymap()` que, ao se referenciar alguma caracter dessa matriz, estará sendo referenciado o botão correspondente na matriz de botões.
@@ -65,13 +69,17 @@ Para capturar os botões pressionados pelo usuário basta utilizar a função `g
     char apertatecla = teclado.getKey();
 
 ### Módulo Buzzer
+
 ![Circuito Módulo Buzzer](https://github.com/lucasvribeiro/Projeto-Despertador-Sistemas-Microcontrolados/blob/master/Circuitos/Buzzer.jpg)
+
 O módulo Buzzer é extremamente fácil de manipular, foi utilizada a porta 32 e é ativado quando for a hora de despertar e desativado quando o usuário conseguir resolver as contas. Para ativar o buzzer e torná-lo viável como um componente de saída, setamos através do comando: `pinMode(porta_buzzer, OUTPUT);` como saída.
 
 Para ligar o buzzer é utilizada a função `tone(porta_buzzer, frequencia)`, e para desligar é utilizado a função `noTone(porta_buzzer)` que seta o buzzer com a frequência 0MHz.
 
 ### Módulo EEPROM
+
 ![Circuito Módulo EEPROM (LED)](https://github.com/lucasvribeiro/Projeto-Despertador-Sistemas-Microcontrolados/blob/master/Circuitos/led.jpg)
+
 O módulo EEPROM nada mais é do que, a memória não-volátil do próprio Arduíno, para acessá-lo utilizamos a biblioteca `EEPROM.h` e o módulo é utilizado de duas formas diferentes:
 - A primeira utilização é com a escrita de dados, quando um valor é enviado por bluetooth é necessário armazená-lo na EEPROM e organizar uma forma de ser possível ler o dado depois, por isso, utilizamos sempre os espaços 0:4 da memória, tamanho necessário para guardar a hora para despertar (HH:mm [tamanho 5]). Para que seja possível escrever utilizamos a função `bluetooth_eeprom()` que, assim como visto anteriormente irá, através da função `EEPROM.write(POSIÇÃO_EEPROM, VALOR);` guardar a nova hora para despertar.
 
@@ -104,7 +112,9 @@ Outras funções da biblioteca `LiquidCrystal` que foram utilizadas para a imple
 
 
 ### Módulo RTC
+
 ![Circuito Módulo RTC](https://github.com/lucasvribeiro/Projeto-Despertador-Sistemas-Microcontrolados/blob/master/Circuitos/RTC.jpg)
+
 Por último mas não menos importante, o módulo RTC(_Real Time Clock_) é responsável por capturar o tempo atual. No projeto, integramos essa funcionalidade para comparar com a hora guardada para que, quando os dois sejam iguais o despertador comesse a tocar.
 
 A biblioteca utilizada para o RTC foi `DS1307.h` e foram colocadas nas portas A4 e A5, ambas analógicas, utilizamos a função `DS1307 rtc(A4, A5)` para setar as portas e inicializar a variável _rtc_ que será usada durante o resto do código.
